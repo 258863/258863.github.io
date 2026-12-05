@@ -40,6 +40,7 @@
         <div class="note-tags"><span>工业检测</span><span>模型部署</span><span>机器人视觉</span></div>
         <div class="note-links">
           <p class="note-label">代表项目</p>
+          <a href="#deimv2-trt">DEIMv2 量化与 TensorRT <span aria-hidden="true">→</span></a>
           <a href="#dip">DIP 域适应改造 <span aria-hidden="true">→</span></a>
           <a href="#ai-sorting">AI Sorting 图像筛查 <span aria-hidden="true">→</span></a>
           <a href="#workbench">检测工作台 · SAM 3 <span aria-hidden="true">→</span></a>
@@ -52,6 +53,7 @@
     <section class="section wrap" id="work" aria-labelledby="work-title">
       <div class="section-heading"><div><p class="eyebrow">SELECTED WORK</p><h2 id="work-title">项目与实践</h2></div><p class="section-intro">从 DIP 缺陷检测，到工业检测软件和竞赛项目。</p></div>
       <nav class="work-nav" aria-label="项目快速跳转">
+        <a href="#deimv2-trt">DEIMv2 量化部署</a>
         <a href="#dip">DIP 域适应</a>
         <a href="#ai-sorting">AI Sorting</a>
         <a href="#workbench">检测工作台</a>
@@ -59,6 +61,33 @@
         <a href="#competitions">算法竞赛</a>
       </nav>
       <p class="work-group-label">工业视觉 · 工作与在研</p>
+      <article class="project-card dip-card" id="deimv2-trt" aria-labelledby="deimv2-trt-title">
+        <div class="dip-visual wb-visual" role="img" aria-label="DEIMv2-X 混合精度量化与推理管线：SmoothQuant INT8 敏感层保护、Opset 19 混合精度、TensorRT 10.13">
+          <p class="dip-visual-label">DEIMv2-X 混合精度量化与推理管线</p>
+          <div class="dip-flow">
+            <div class="dip-flow-stage"><span class="dip-flow-index">01</span><strong>SmoothQuant</strong><small>ModelOpt INT8 + 敏感层保护</small></div>
+            <span class="dip-flow-arrow" aria-hidden="true">→</span>
+            <div class="dip-flow-stage dip-flow-focus"><span class="dip-flow-index">02</span><strong>Opset 19 混精</strong><small>INT8 · FP16 · 敏感 FP32</small></div>
+            <span class="dip-flow-arrow" aria-hidden="true">→</span>
+            <div class="dip-flow-stage"><span class="dip-flow-index">03</span><strong>TensorRT 10.13</strong><small>单图低显存 · 多 Batch 并发</small></div>
+          </div>
+          <div class="wb-editions"><span>DIP 81.0 MiB · 182 FPS</span><span>端到端 290 FPS (B=16)</span><span>COCO FP16 零掉点</span></div>
+        </div>
+        <div class="project-body dip-body">
+          <div class="project-topline"><span class="chip">工业视觉 · 模型量化与推理部署</span><span class="project-year">2026.12</span></div>
+          <h3 id="deimv2-trt-title">DEIMv2-X 量化与 TensorRT 部署<br>混合精度压缩与端到端提速</h3>
+          <p>围绕自研 DIP 3 类 DEIMv2-X 与官方 COCO 80 类模型（DINOv3-X 骨干），推进 SmoothQuant INT8 量化、逐层敏感度回退、Opset 19 混合精度图改写与全链路测速，形成单图低显存与多 Batch 高吞吐的产线部署选型。</p>
+          <div class="tech-list"><span>DEIMv2-X</span><span>DINOv3</span><span>NVIDIA ModelOpt</span><span>SmoothQuant INT8</span><span>Opset 19 混合精度</span><span>TensorRT 10.13</span></div>
+          <ul class="dip-contributions">
+            <li><strong>敏感层定位</strong><span>验证 DINOv3 Block 经 SmoothQuant (α=0.75) 后对 INT8 鲁棒，精确定位 encoder.pan_blocks / fpn_blocks 掉点并回退保护（保留 101/239 层 INT8），DIP 图级命中率由 78.53% 提至 79.35%。</span></li>
+            <li><strong>混合精度改造</strong><span>升级 Opset 19 将非敏感层转 FP16、仅保留关键归一化与敏感算子在 FP32；DIP 静态 B=1 引擎体积由 218.9 MiB 压至 81.0 MiB、进程显存 208 MiB、纯 GPU 5.48 ms（182.3 FPS）。</span></li>
+            <li><strong>全链路与避坑</strong><span>结合 cv2 多线程解码与 GPU 预处理，在参数量约 5 倍于产线 ORT FP32 服务下端到端提速 2.8x–3.4x（B=16 达 290.2 FPS）；定位 TRT 10.13 B&gt;1 下 Myelin 跨层融合精度塌缩并给出分场景选型。</span></li>
+            <li><strong>COCO 验证</strong><span>在 COCO val2017 全量 5,000 图完成 FP16-mix 验证，几乎零掉点（AP 0.5781 → 0.5778）且 RTX 3090 Ti 提速 2.83x–4.53x；ModelOpt 伪量化 47 组敏感度排查恢复至 AP 58.25%（val500）。</span></li>
+          </ul>
+          <div class="project-metrics"><div><strong>81.0 MiB</strong><span>DIP 引擎体积 · 较 FP32 压缩 63%</span></div><div><strong>5.48 ms</strong><span>RTX 3090 Ti 纯 GPU · 182.3 FPS</span></div><div><strong>290.2 FPS</strong><span>8 线程端到端 · FP16-mix B=16</span></div></div>
+          <p class="project-note">实测环境：RTX 3090 Ti (TRT 10.13) / Colab T4 (ModelOpt 0.48, TRT 11.5) · COCO B=1 INT8 TRT 导出精度待复核</p>
+        </div>
+      </article>
       <article class="project-card dip-card" id="dip" aria-labelledby="dip-title">
         <div class="dip-visual" role="img" aria-label="YOLOv13 训练期域分支：P2 特征、GRL 梯度反转、域分类器">
           <p class="dip-visual-label">YOLOv13 训练期域分支</p>
@@ -205,7 +234,7 @@
     </div></section>
 
     <section class="section wrap skills-section" id="skills" aria-labelledby="skills-title"><div class="section-heading"><div><p class="eyebrow">TOOLKIT</p><h2 id="skills-title">能力与工具</h2></div><p class="section-intro">区分实际项目经历与基础接触，便于了解能力边界。</p></div>
-      <div class="skills-grid"><article class="skill-card"><span class="skill-index">01</span><h3>视觉算法与工程</h3><p>项目使用 / 实践</p><div class="skill-tags"><span>Python</span><span>PyTorch</span><span>OpenCV</span><span>DEIMv2</span><span>DINOv2</span><span>SAM 3</span><span>DANN 域适应</span><span>目标检测</span><span>缺陷检测</span><span>分类 / 分割</span><span>多目标追踪</span><span>OCR</span></div></article><article class="skill-card"><span class="skill-index">02</span><h3>部署与评估</h3><p>项目使用 / 实践</p><div class="skill-tags"><span>ONNX</span><span>ONNX Runtime</span><span>TensorRT FP16</span><span>滑窗推理</span><span>坐标回映射</span><span>TP / FP / FN 分析</span></div></article><article class="skill-card skill-card-light"><span class="skill-index">03</span><h3>机器人视觉</h3><p>部署、配置与流程接触</p><div class="skill-tags"><span>ROS1</span><span>ORB-SLAM3</span><span>EGO-Planner-v2</span><span>视觉重定位</span><span>轨迹规划</span></div></article><article class="skill-card skill-card-light"><span class="skill-index">04</span><h3>开发基础</h3><p>常用工具与学习中</p><div class="skill-tags"><span>Git</span><span>C++ 基础</span><span>CMake 基础</span><span>Linux / Ubuntu</span><span>Agent 工具编排</span></div></article></div>
+      <div class="skills-grid"><article class="skill-card"><span class="skill-index">01</span><h3>视觉算法与工程</h3><p>项目使用 / 实践</p><div class="skill-tags"><span>Python</span><span>PyTorch</span><span>OpenCV</span><span>DEIMv2</span><span>DINOv2</span><span>SAM 3</span><span>DANN 域适应</span><span>目标检测</span><span>缺陷检测</span><span>分类 / 分割</span><span>多目标追踪</span><span>OCR</span></div></article><article class="skill-card"><span class="skill-index">02</span><h3>部署与评估</h3><p>项目使用 / 实践</p><div class="skill-tags"><span>ONNX</span><span>ONNX Runtime</span><span>TensorRT FP16</span><span>TensorRT INT8 混合精度</span><span>ModelOpt / SmoothQuant</span><span>滑窗推理</span><span>坐标回映射</span><span>TP / FP / FN 分析</span></div></article><article class="skill-card skill-card-light"><span class="skill-index">03</span><h3>机器人视觉</h3><p>部署、配置与流程接触</p><div class="skill-tags"><span>ROS1</span><span>ORB-SLAM3</span><span>EGO-Planner-v2</span><span>视觉重定位</span><span>轨迹规划</span></div></article><article class="skill-card skill-card-light"><span class="skill-index">04</span><h3>开发基础</h3><p>常用工具与学习中</p><div class="skill-tags"><span>Git</span><span>C++ 基础</span><span>CMake 基础</span><span>Linux / Ubuntu</span><span>Agent 工具编排</span></div></article></div>
     </section>
 
     <section class="section honors-section" id="honors" aria-labelledby="honors-title">
