@@ -4,6 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f8fc">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        document.querySelector('meta[name="theme-color"]').content = '#070a10';
+      }
+    } catch {}
+  </script>
   <meta name="description" content="王军念，计算机视觉算法工程师。关注工业视觉、机器人视觉与模型部署。">
   <title>王军念 — 工业视觉 · 机器人视觉</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
@@ -17,7 +25,11 @@
     <nav aria-label="主导航">
       <a href="#work">项目</a><a href="#experience">经历</a><a href="#skills">能力</a><a href="#honors">荣誉</a>
     </nav>
-    <a class="header-contact" href="mailto:3078388291@qq.com">联系我 <span aria-hidden="true">↗</span></a>
+    <div class="header-tools">
+      <button class="header-btn cmd-trigger" type="button" aria-label="打开快速搜索" aria-keyshortcuts="Meta+K Control+K" aria-haspopup="dialog" hidden><span aria-hidden="true">⌕</span><span class="cmd-trigger-text">搜索</span><kbd>⌘K</kbd></button>
+      <button class="header-btn theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" data-theme-toggle hidden><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label" aria-hidden="true">深色</span></button>
+      <a class="header-contact" href="mailto:3078388291@qq.com">联系我 <span aria-hidden="true">↗</span></a>
+    </div>
   </header>
 
   <main id="main">
@@ -34,7 +46,10 @@
         <div class="hero-actions"><a class="button button-primary" href="#work">浏览项目 <span aria-hidden="true">↓</span></a><a class="text-link" href="mailto:3078388291@qq.com">3078388291@qq.com <span aria-hidden="true">↗</span></a><button class="copy-email" type="button" data-copy-email="3078388291@qq.com">复制邮箱</button></div>
       </div>
       <aside class="hero-note" aria-label="关注方向">
-        <div class="orbit" aria-hidden="true"><i></i><i></i><i></i><b>CV</b></div>
+        <figure class="pointcloud-stage" hidden>
+          <canvas id="slam-canvas" width="400" height="240" role="img" aria-label="生成的 SLAM 风格点云示意，非项目采集数据"></canvas>
+          <figcaption class="pointcloud-hint">SLAM 风格点云示意 <span>· 移动鼠标探索</span></figcaption>
+        </figure>
         <p class="note-label">关注方向</p>
         <p class="note-title">让视觉系统<br>在真实场景里工作</p>
         <div class="note-tags"><span>工业检测</span><span>模型部署</span><span>机器人视觉</span></div>
@@ -234,7 +249,47 @@
     </div></section>
 
     <section class="section wrap skills-section" id="skills" aria-labelledby="skills-title"><div class="section-heading"><div><p class="eyebrow">TOOLKIT</p><h2 id="skills-title">能力与工具</h2></div><p class="section-intro">区分实际项目经历与基础接触，便于了解能力边界。</p></div>
-      <div class="skills-grid"><article class="skill-card"><span class="skill-index">01</span><h3>视觉算法与工程</h3><p>项目使用 / 实践</p><div class="skill-tags"><span>Python</span><span>PyTorch</span><span>OpenCV</span><span>DEIMv2</span><span>DINOv2</span><span>SAM 3</span><span>DANN 域适应</span><span>目标检测</span><span>缺陷检测</span><span>分类 / 分割</span><span>多目标追踪</span><span>OCR</span></div></article><article class="skill-card"><span class="skill-index">02</span><h3>部署与评估</h3><p>项目使用 / 实践</p><div class="skill-tags"><span>ONNX</span><span>ONNX Runtime</span><span>TensorRT FP16</span><span>TensorRT INT8 混合精度</span><span>ModelOpt / SmoothQuant</span><span>滑窗推理</span><span>坐标回映射</span><span>TP / FP / FN 分析</span></div></article><article class="skill-card skill-card-light"><span class="skill-index">03</span><h3>机器人视觉</h3><p>部署、配置与流程接触</p><div class="skill-tags"><span>ROS1</span><span>ORB-SLAM3</span><span>EGO-Planner-v2</span><span>视觉重定位</span><span>轨迹规划</span></div></article><article class="skill-card skill-card-light"><span class="skill-index">04</span><h3>开发基础</h3><p>常用工具与学习中</p><div class="skill-tags"><span>Git</span><span>C++ 基础</span><span>CMake 基础</span><span>Linux / Ubuntu</span><span>Agent 工具编排</span></div></article></div>
+      <div class="skills-grid skills-bento">
+        <article class="skill-card">
+          <span class="skill-index">01</span><h3>视觉算法与工程</h3><p>项目使用 / 实践</p>
+          <div class="bento-stage">
+            <svg class="bento-svg" viewBox="0 0 400 124" role="img" aria-label="PCB 检测框示意，非现场样本">
+              <rect x="26" y="18" width="348" height="90" rx="10" fill="var(--accent-soft)"/>
+              <path d="M36 45h57l27 16m-84 19h58l26-9m118-26h41l35-13h49M238 80h44l30 14h51M130 38V28m16 10V28m16 10V28m16 10V28m16 10V28m16 10V28m-80 60v11m16-11v11m16-11v11m16-11v11m16-11v11m16-11v11" fill="none" stroke="var(--blue)" opacity=".55" stroke-width="2"/>
+              <rect x="123" y="38" width="102" height="48" rx="4" fill="var(--surface-card)"/>
+              <g fill="none" stroke="var(--blue)" stroke-width="1.5"><rect x="115" y="33" width="118" height="58"/><rect x="250" y="43" width="35" height="23"/><rect x="316" y="67" width="37" height="19" stroke="var(--amber)"/></g>
+              <g fill="var(--ink)" font-size="10"><text x="118" y="30">IC 0.94</text><text x="250" y="40">Pin 0.91</text><text x="295" y="64">Defect 0.87</text></g>
+            </svg><small>检测框示意 / 非现场样本</small>
+          </div>
+          <div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">PyTorch</span><span class="skill-tag">OpenCV</span><a class="skill-tag skill-tag-jump" href="#deimv2-trt" data-jump="#deimv2-trt">DEIMv2 <span aria-hidden="true">↗</span></a><a class="skill-tag skill-tag-jump" href="#ai-sorting" data-jump="#ai-sorting">DINOv2 <span aria-hidden="true">↗</span></a><a class="skill-tag skill-tag-jump" href="#autolabel" data-jump="#autolabel">SAM 3 <span aria-hidden="true">↗</span></a><a class="skill-tag skill-tag-jump" href="#dip" data-jump="#dip">DANN 域适应 <span aria-hidden="true">↗</span></a><span class="skill-tag">目标检测</span><a class="skill-tag skill-tag-jump" href="#dip" data-jump="#dip">缺陷检测 <span aria-hidden="true">↗</span></a><span class="skill-tag">分类 / 分割</span><a class="skill-tag skill-tag-jump" href="#competitions" data-jump="#competitions">多目标追踪 <span aria-hidden="true">↗</span></a><a class="skill-tag skill-tag-jump" href="#competitions" data-jump="#competitions">OCR <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="skill-card">
+          <span class="skill-index">02</span><h3>部署与评估</h3><p>项目使用 / 实践</p>
+          <div class="bento-stage bento-bench">
+            <div class="bench-row"><span>FP32</span><span class="bench-track"><i class="bench-bar" style="--w:100%"></i></span><span>15.63 ms</span></div>
+            <div class="bench-row"><span>FP16-mix</span><span class="bench-track"><i class="bench-bar" style="--w:36%"></i></span><span>5.61 ms</span></div>
+            <div class="bench-row"><span>INT8-mix</span><span class="bench-track"><i class="bench-bar" style="--w:35%"></i></span><span>5.48 ms</span></div>
+            <code class="bento-term"><span>$ trtexec --loadEngine=deimv2_int8_fp16.engine</span><span class="term-ok">✓ 5.48 ms · 182.3 FPS · 81.0 MiB</span><span class="term-note">↳ B=16 FP16-mix · 290.2 FPS 端到端吞吐</span></code>
+          </div>
+          <div class="skill-tags"><span class="skill-tag">ONNX</span><span class="skill-tag">ONNX Runtime</span><a class="skill-tag skill-tag-jump" href="#dip" data-jump="#dip">TensorRT FP16 <span aria-hidden="true">↗</span></a><a class="skill-tag skill-tag-jump" href="#deimv2-trt" data-jump="#deimv2-trt">TensorRT INT8 混合精度 <span aria-hidden="true">↗</span></a><a class="skill-tag skill-tag-jump" href="#deimv2-trt" data-jump="#deimv2-trt">ModelOpt / SmoothQuant <span aria-hidden="true">↗</span></a><span class="skill-tag">滑窗推理</span><span class="skill-tag">坐标回映射</span><a class="skill-tag skill-tag-jump" href="#dip" data-jump="#dip">TP / FP / FN 分析 <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="skill-card skill-card-light">
+          <span class="skill-index">03</span><h3>机器人视觉</h3><p>部署、配置与流程接触</p>
+          <div class="bento-stage">
+            <svg class="bento-svg" viewBox="0 0 400 150" role="img" aria-label="相机视锥与运动轨迹示意">
+              <text x="27" y="29" fill="var(--muted)" font-size="11">CAMERA FRUSTUM / POSE</text>
+              <g fill="none" stroke="var(--blue)"><path opacity=".4" d="M40 110l250 26 72-53-235-20zM85 86l247 23M125 69l234 21M87 115l75-48m-20 54 70-48m-12 54 68-48m-15 52 72-47"/><path stroke-width="2" d="M145 95l133-71 60 20-69 43-124 8 133-71-9 63m-124 8 193-51M80 112q43 17 65-17t75-26 99 29"/></g>
+              <g fill="var(--blue)"><circle cx="80" cy="112" r="4"/><circle cx="145" cy="95" r="5"/><circle cx="220" cy="69" r="4"/><circle cx="319" cy="98" r="4"/></g>
+            </svg>
+          </div>
+          <div class="skill-tags"><a class="skill-tag skill-tag-jump" href="#experience" data-jump="#experience">ROS1 <span aria-hidden="true">↗</span></a><a class="skill-tag skill-tag-jump" href="#experience" data-jump="#experience">ORB-SLAM3 <span aria-hidden="true">↗</span></a><a class="skill-tag skill-tag-jump" href="#experience" data-jump="#experience">EGO-Planner-v2 <span aria-hidden="true">↗</span></a><a class="skill-tag skill-tag-jump" href="#experience" data-jump="#experience">视觉重定位 <span aria-hidden="true">↗</span></a><a class="skill-tag skill-tag-jump" href="#experience" data-jump="#experience">轨迹规划 <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="skill-card skill-card-light">
+          <span class="skill-index">04</span><h3>开发基础</h3><p>常用工具与学习中</p>
+          <div class="bento-stage bento-keys" aria-hidden="true"><kbd>Git</kbd><kbd>C++</kbd><kbd>CMake</kbd><kbd>Linux</kbd><kbd>Agent</kbd></div>
+          <div class="skill-tags"><span class="skill-tag">Git</span><span class="skill-tag">C++ 基础</span><span class="skill-tag">CMake 基础</span><span class="skill-tag">Linux / Ubuntu</span><a class="skill-tag skill-tag-jump" href="#autolabel" data-jump="#autolabel">Agent 工具编排 <span aria-hidden="true">↗</span></a></div>
+        </article>
+      </div>
     </section>
 
     <section class="section honors-section" id="honors" aria-labelledby="honors-title">
@@ -265,10 +320,33 @@
       </div>
     </section>
 
-    <section class="contact-section wrap" aria-labelledby="contact-title"><div><p class="eyebrow">SAY HELLO</p><h2 id="contact-title">一起聊聊视觉<br>如何走进真实场景。</h2></div><div class="contact-actions"><a class="contact-email" href="mailto:3078388291@qq.com">3078388291@qq.com <span aria-hidden="true">↗</span></a><button class="copy-email" type="button" data-copy-email="3078388291@qq.com">复制邮箱</button></div></section>
+    <section class="section wrap specs-section" id="site-specs" aria-labelledby="specs-title">
+      <div class="section-heading"><div><p class="eyebrow">SITE SPECS</p><h2 id="specs-title">这个页面本身</h2></div><p class="section-intro">纯原生静态实现，不依赖第三方脚本或 CDN。</p></div>
+      <div class="specs-grid">
+        <div><strong>0</strong><span>外部依赖与 CDN</span></div>
+        <div><strong id="spec-size">99 KiB</strong><span>HTML/CSS/JS 源码合计（不含媒体）</span></div>
+        <div><strong id="spec-load">—</strong><span>本次浏览器 DOM 就绪耗时</span></div>
+        <div><strong>Light</strong><span>打印 / PDF 自动回退浅色</span></div>
+      </div>
+    </section>
+    <section class="contact-section wrap" id="contact" aria-labelledby="contact-title">
+      <div><p class="eyebrow">SAY HELLO</p><h2 id="contact-title">一起聊聊视觉<br>如何走进真实场景。</h2></div>
+      <div class="idcard"><div class="idcard-sheen" aria-hidden="true"></div><div class="idcard-content">
+        <p class="eyebrow">CV ALGORITHM &amp; DEPLOYMENT</p><h3>王军念</h3>
+        <p class="idcard-meta">苏州 → 杭州 · 258863.github.io</p>
+        <a class="idcard-email" href="mailto:3078388291@qq.com">3078388291@qq.com</a>
+        <div class="idcard-actions"><button class="copy-email" type="button" data-copy-email="3078388291@qq.com">复制邮箱</button><button class="copy-email" type="button" data-print-page>导出 PDF</button></div>
+      </div></div>
+    </section>
   </main>
   <footer class="site-footer wrap"><span>© <span id="year">2026</span> 王军念</span><span>个人主页 · 内容以实际经历为准</span><a href="#top">回到顶部 ↑</a></footer>
   <dialog class="certificate-dialog" aria-label="竞赛证书"><button class="dialog-close" type="button" aria-label="关闭证书">×</button><p class="dialog-title"></p><img alt=""></dialog>
+  <dialog class="cmd-dialog" aria-label="快速搜索" closedby="any">
+    <div class="cmd-search"><span aria-hidden="true">⌕</span><input type="search" id="cmd-input" autofocus autocomplete="off" placeholder="搜索项目、技术栈或快捷操作…" aria-label="搜索项目、技术栈或快捷操作" role="combobox" aria-controls="cmd-list" aria-expanded="false" aria-autocomplete="list"><form method="dialog"><button class="header-btn" aria-label="关闭快速搜索"><kbd>ESC</kbd></button></form></div>
+    <div class="cmd-list" id="cmd-list" role="listbox" aria-label="搜索结果"></div>
+    <p class="cmd-empty" role="status" hidden>没有匹配结果，试试 TensorRT 或 SAM 3。</p>
+    <div class="cmd-footer">↑↓ 选择 · ↵ 跳转 · ESC 关闭</div>
+  </dialog>
   <span class="sr-only" id="copy-status" aria-live="polite"></span>
 </body>
 </html>
