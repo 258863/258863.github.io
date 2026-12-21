@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#f5f8fc">
   <script>
     try {
@@ -28,7 +29,7 @@
     <div class="header-tools">
       <button class="header-btn cmd-trigger" type="button" aria-label="打开快速搜索" aria-keyshortcuts="Meta+K Control+K" aria-haspopup="dialog" hidden><span aria-hidden="true">⌕</span><span class="cmd-trigger-text">搜索</span><kbd>⌘K</kbd></button>
       <button class="header-btn theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" data-theme-toggle hidden><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label" aria-hidden="true">深色</span></button>
-      <a class="header-contact" href="mailto:3078388291@qq.com">联系我 <span aria-hidden="true">↗</span></a>
+      <a class="header-contact" href="mailto:wangjunnian896@gmail.com">联系我 <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
@@ -37,13 +38,13 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="pulse"></span> 计算机视觉算法工程师 · 现居苏州</p>
         <h1 id="intro-title">你好，我是<br><span>王军念。</span></h1>
-        <p class="hero-lede">电子科学与技术本科，关注工业视觉与机器人视觉。做过 DIP 工业缺陷检测模型的训练、部署和现场迭代，也参与过多无人机导航项目的部署验证。</p>
+        <p class="hero-lede">电子科学与技术本科，现居苏州，专注工业视觉、机器人感知与模型部署。具备从复杂成像场景缺陷检测与跨产线域适应，到 ONNX / TensorRT（FP16 / INT8 混合精度）全链路量化加速的产线落地经验，并参与过多无人机 ROS1 / ORB-SLAM3 导航系统部署验证。</p>
         <ul class="hero-stats" aria-label="代表性成果">
-          <li><strong>80%+</strong><span>缺陷漏失相对减少<br>DIP 域适应改造</span></li>
+          <li><strong>80%+</strong><span>缺陷漏失相对减少<br>跨产线测试 · 过杀 0/15</span></li>
           <li><strong>3 种后端</strong><span>PyTorch · ONNX Runtime<br>TensorRT 部署</span></li>
           <li><strong>第 5 名</strong><span>IKCEST 2024 团队总决赛<br>3997 支报名队伍</span></li>
         </ul>
-        <div class="hero-actions"><a class="button button-primary" href="#work">浏览项目 <span aria-hidden="true">↓</span></a><a class="text-link" href="mailto:3078388291@qq.com">3078388291@qq.com <span aria-hidden="true">↗</span></a><button class="copy-email" type="button" data-copy-email="3078388291@qq.com">复制邮箱</button></div>
+        <div class="hero-actions"><a class="button button-primary" href="#work">浏览项目 <span aria-hidden="true">↓</span></a><a class="text-link" href="mailto:wangjunnian896@gmail.com">wangjunnian896@gmail.com <span aria-hidden="true">↗</span></a><button class="copy-email" type="button" data-copy-email="wangjunnian896@gmail.com">复制邮箱</button></div>
       </div>
       <aside class="hero-note" aria-label="关注方向">
         <figure class="pointcloud-stage" hidden>
@@ -58,7 +59,7 @@
           <a href="#deimv2-trt">DEIMv2 量化与 TensorRT <span aria-hidden="true">→</span></a>
           <a href="#dip">DIP 域适应改造 <span aria-hidden="true">→</span></a>
           <a href="#ai-sorting">AI Sorting 图像筛查 <span aria-hidden="true">→</span></a>
-          <a href="#workbench">检测工作台 · SAM 3 <span aria-hidden="true">→</span></a>
+          <a href="#workbench">检测工作台与自动标注工具链 <span aria-hidden="true">→</span></a>
           <a href="#competitions">IKCEST 赛事追踪 <span aria-hidden="true">→</span></a>
         </div>
       </aside>
@@ -71,11 +72,10 @@
         <a href="#deimv2-trt">DEIMv2 量化部署</a>
         <a href="#dip">DIP 域适应</a>
         <a href="#ai-sorting">AI Sorting</a>
-        <a href="#workbench">检测工作台</a>
-        <a href="#autolabel">SAM 3 · 智能体</a>
+        <a href="#workbench">工程工具链</a>
         <a href="#competitions">算法竞赛</a>
       </nav>
-      <p class="work-group-label">工业视觉 · 工作与在研</p>
+      <p class="work-group-label">工业视觉 · 核心项目</p>
       <article class="project-card dip-card" id="deimv2-trt" aria-labelledby="deimv2-trt-title">
         <div class="dip-visual wb-visual" role="img" aria-label="DEIMv2-X 混合精度量化与推理管线：SmoothQuant INT8 敏感层保护、Opset 19 混合精度、TensorRT 10.13">
           <p class="dip-visual-label">DEIMv2-X 混合精度量化与推理管线</p>
@@ -89,7 +89,7 @@
           <div class="wb-editions"><span>DIP 81.0 MiB · 182 FPS</span><span>端到端 290 FPS (B=16)</span><span>COCO FP16 零掉点</span></div>
         </div>
         <div class="project-body dip-body">
-          <div class="project-topline"><span class="chip">工业视觉 · 模型量化与推理部署</span><span class="project-year">2026.12</span></div>
+          <div class="project-topline"><span class="chip">工业视觉 · 量化与工控机 GPU 部署</span><span class="project-year">2026.12</span></div>
           <h3 id="deimv2-trt-title">DEIMv2-X 量化与 TensorRT 部署<br>混合精度压缩与端到端提速</h3>
           <p>围绕自研 DIP 3 类 DEIMv2-X 与官方 COCO 80 类模型（DINOv3-X 骨干），推进 SmoothQuant INT8 量化、逐层敏感度回退、Opset 19 混合精度图改写与全链路测速，形成单图低显存与多 Batch 高吞吐的产线部署选型。</p>
           <div class="tech-list"><span>DEIMv2-X</span><span>DINOv3</span><span>NVIDIA ModelOpt</span><span>SmoothQuant INT8</span><span>Opset 19 混合精度</span><span>TensorRT 10.13</span></div>
@@ -100,7 +100,7 @@
             <li><strong>COCO 验证</strong><span>在 COCO val2017 全量 5,000 图完成 FP16-mix 验证，几乎零掉点（AP 0.5781 → 0.5778）且 RTX 3090 Ti 提速 2.83x–4.53x；ModelOpt 伪量化 47 组敏感度排查恢复至 AP 58.25%（val500）。</span></li>
           </ul>
           <div class="project-metrics"><div><strong>81.0 MiB</strong><span>DIP 引擎体积 · 较 FP32 压缩 63%</span></div><div><strong>5.48 ms</strong><span>RTX 3090 Ti 纯 GPU · 182.3 FPS</span></div><div><strong>290.2 FPS</strong><span>8 线程端到端 · FP16-mix B=16</span></div></div>
-          <p class="project-note">实测环境：RTX 3090 Ti (TRT 10.13) / Colab T4 (ModelOpt 0.48, TRT 11.5) · COCO B=1 INT8 TRT 导出精度待复核</p>
+          <p class="project-note">实测环境：工控机 GPU 端（RTX 3090 Ti · TRT 10.13 / Colab T4 · ModelOpt 0.48）</p>
         </div>
       </article>
       <article class="project-card dip-card" id="dip" aria-labelledby="dip-title">
@@ -124,22 +124,25 @@
             <li><strong>训练流程重构</strong><span>扩展模型损失与 Trainer，组织 Source / Target 双域数据，支持目标域监督开关和 GRL 强度调度。</span></li>
             <li><strong>训练推理隔离</strong><span>域分支只参与训练，保留原 P3 / P4 / P5 检测输出，并通过配置组织基线与消融对照。</span></li>
           </ul>
-          <div class="project-metrics"><div><strong>80%+</strong><span>漏失相对减少</span></div></div>
+          <div class="project-metrics"><div><strong>80%+</strong><span>冻结测试漏失相对减少 · 负样本过杀 0/15</span></div><div><strong>5.65% → 1.69%</strong><span>三种子平均漏检率 · 固定 conf=0.40</span></div></div>
         </div>
       </article>
-      <article class="project-card dip-card project-card-video" id="ai-sorting" aria-labelledby="ai-sorting-title">
-        <div class="project-media">
-          <p class="dip-visual-label">AI Sorting 业务演示 · 1:27</p>
-          <video controls preload="metadata" playsinline poster="./assets/videos/ai-sorting-poster.jpg" aria-label="AI Sorting 功能演示视频">
-            <source src="./assets/videos/ai-sorting-demo.mp4" type="video/mp4">
-            当前浏览器不支持内嵌视频，可以直接访问 <a href="./assets/videos/ai-sorting-demo.mp4">演示视频文件</a>。
-          </video>
-          <p class="project-note">业务演示 · 2026-09-24 · 内测样本</p>
+      <article class="project-card dip-card" id="ai-sorting" aria-labelledby="ai-sorting-title">
+        <div class="dip-visual wb-visual" role="img" aria-label="AI Sorting 脱敏原理架构：有序解码预取、DINOv2 原型分类、串行复判流水线">
+          <p class="dip-visual-label">AI Sorting 脱敏原理架构</p>
+          <div class="dip-flow">
+            <div class="dip-flow-stage"><span class="dip-flow-index">01</span><strong>有序解码预取</strong><small>4 线程<br>保序队列</small></div>
+            <span class="dip-flow-arrow" aria-hidden="true">→</span>
+            <div class="dip-flow-stage dip-flow-focus"><span class="dip-flow-index">02</span><strong>DINOv2 分类</strong><small>余弦相似度<br>自动分组</small></div>
+            <span class="dip-flow-arrow" aria-hidden="true">→</span>
+            <div class="dip-flow-stage"><span class="dip-flow-index">03</span><strong>串行流水线</strong><small>NG 早停<br>人工复核</small></div>
+          </div>
+          <div class="wb-editions"><span>300 张大图 · 11.4 s</span><span>脱敏原理架构示意</span></div>
         </div>
         <div class="project-body dip-body">
           <div class="project-topline"><span class="chip">工业视觉 · 算法应用与推理优化</span><span class="project-year">2026</span></div>
           <h3 id="ai-sorting-title">AI Sorting<br>历史图像筛查与缺陷复判</h3>
-          <p>面向后制程发现不良后的历史图像反查，通过 AI 初筛缩小人工排查范围，再由质量人员复判确认缺陷。</p>
+          <p>面向产线后制程不良反查场景，基于 DINOv2 原型特征与余弦相似度构建可配置串行复判流水线，结合有序多线程解码预取与批量推理，实现 300 张高分辨率图像平均 11.4 s 完成初筛（图示为脱敏原理架构）。</p>
           <div class="tech-list"><span>Python</span><span>PyTorch</span><span>DINOv2</span><span>OpenCV</span><span>特征相似度</span></div>
           <ul class="dip-contributions">
             <li><strong>特征分类</strong><span>基于 DINOv2 提取图像特征，以参考类原型和余弦相似度分类，支持任务内自动分组与原型更新。</span></li>
@@ -153,79 +156,28 @@
         <div class="dip-visual wb-visual" role="img" aria-label="检测工作台流程：标注、训练、TensorRT 导出、检测，检测结果可送回标注；同一套代码分出完整版、只检测版、只标注版">
           <p class="dip-visual-label">一套后端 · 按版本组合功能</p>
           <div class="wb-flow">
-            <div class="dip-flow-stage"><span class="dip-flow-index">01</span><strong>标注与复核</strong><small>画框 · 待复核 · 数据集版本</small></div>
+            <div class="dip-flow-stage"><span class="dip-flow-index">01</span><strong>标注与复核</strong><small>SAM 3 预标 · 待复核 · 数据版本</small></div>
             <span class="dip-flow-arrow" aria-hidden="true">→</span>
             <div class="dip-flow-stage dip-flow-focus"><span class="dip-flow-index">02</span><strong>训练</strong><small>DEIMv2 · 曲线与日志</small></div>
             <span class="wb-flow-back" aria-hidden="true">↺ 检测结果送回标注</span>
             <span class="dip-flow-arrow wb-down" aria-hidden="true">↓</span>
-            <div class="dip-flow-stage"><span class="dip-flow-index">04</span><strong>检测</strong><small>批量 · 离线 · 保存结果</small></div>
+            <div class="dip-flow-stage"><span class="dip-flow-index">04</span><strong>检测</strong><small>批量 · 离线 · 结果回流</small></div>
             <span class="dip-flow-arrow" aria-hidden="true">←</span>
             <div class="dip-flow-stage"><span class="dip-flow-index">03</span><strong>导出</strong><small>TensorRT · 加密模型包</small></div>
           </div>
           <div class="wb-editions"><span>完整版</span><span>只检测版</span><span>只标注版</span></div>
         </div>
         <div class="project-body dip-body">
-          <div class="project-topline"><span class="chip">工业视觉 · 检测软件平台</span><span class="project-year">2026 · 开发中</span></div>
-          <h3 id="workbench-title">检测工作台<br>从标注到部署的一体化软件</h3>
-          <p>面向产线缺陷检测的桌面软件，把标注、训练、TensorRT 导出和离线检测放进同一个工作流；同一套后端按功能开关组合出不同版本，分别交给算法、标注和产线人员使用。</p>
-          <div class="tech-list"><span>DEIMv2</span><span>PyTorch</span><span>TensorRT</span><span>Python 后端 · HTTP 接口</span><span>Nuitka 打包</span></div>
+          <div class="project-topline"><span class="chip">工程工具链探索 · 检测平台与自动标注</span><span class="project-year">2026</span></div>
+          <h3 id="workbench-title">检测工作台与自动标注工具链<br>数据闭环、多版本交付与 SAM 3 辅助预标</h3>
+          <p>围绕工业检测数据迭代效率，将标注复核、数据集版本快照、DEIMv2 训练、TensorRT 导出与批量检测整合进统一后端，并探索结合 SAM 3 视觉提示与工具链编排降低人工标注成本。</p>
+          <div class="tech-list"><span>DEIMv2</span><span>TensorRT</span><span>SAM 3</span><span>Python 后端 · HTTP</span><span>Tool-Use 编排</span><span>Nuitka 打包</span></div>
           <ul class="dip-contributions">
-            <li><strong>全流程</strong><span>项目管理、画框标注与复核、训练进度与日志、自动导出 TensorRT、批量检测；检测结果可一键送回标注继续迭代。</span></li>
-            <li><strong>数据版本</strong><span>每次导出生成独立的数据集版本，沿用上一版的训练 / 验证划分，便于前后对比；人工确认的标注不被任何自动流程覆盖。</span></li>
-            <li><strong>按版本交付</strong><span>完整版、只检测版、只标注版共用一套代码；模型加密打包、按机器授权，交付版本不带源码。</span></li>
-            <li><strong>多任务实验</strong><span>在 DEIMv2 上增加整图分类分支，与检测共用骨干，让只有整图标签的样本也能参与训练（实验中）。</span></li>
+            <li><strong>闭环与版本</strong><span>项目管理、画框与待复核隔离、独立数据集快照沿用训练/验证划分、自动导出 TensorRT 及检测结果回流标注；人工确认标注不被自动流程覆盖。</span></li>
+            <li><strong>多版本交付</strong><span>完整版、只检测版、只标注版共用一套代码按功能开关裁剪；支持模型加密打包与按机器授权交付。</span></li>
+            <li><strong>自动标注与审批</strong><span>探索 SAM 3 文字提示与拼图跨图找相似，先试跑量化召回/误报并分流待复核；提供内置助手与 JSON CLI 双入口，配套 read / write / confirm 三级风险审批。</span></li>
           </ul>
-          <div class="project-metrics"><div><strong>3 个版本</strong><span>一套代码 · 按功能开关组合</span></div></div>
-        </div>
-      </article>
-      <article class="project-card dip-card" id="autolabel" aria-labelledby="autolabel-title">
-        <div class="dip-visual al-visual">
-          <p class="dip-visual-label">SAM 3 自动标注 · 智能体工具链</p>
-          <svg class="al-diagram" viewBox="0 0 384 236" role="img" aria-labelledby="al-svg-title al-svg-desc">
-            <title id="al-svg-title">拼图找相似示意</title>
-            <desc id="al-svg-desc">把示例图放在画布上方、目标图放在下方，示例框作为 SAM 3 的视觉提示；在目标区域找到的相似目标映射回原图，进入待复核。</desc>
-            <rect x="6" y="8" width="176" height="218" rx="2" fill="#fff" stroke="#cddde9"/>
-            <text x="16" y="26" class="al-small">拼接画布</text>
-            <rect x="16" y="34" width="156" height="76" fill="#f3f8fc" stroke="#dce7f2"/>
-            <text x="22" y="48" class="al-tiny">示例图</text>
-            <g transform="translate(52 58)"><rect x="0" y="6" width="42" height="26" rx="3" fill="#dce8f3"/><rect x="-6" y="14" width="6" height="10" fill="#b8cbdd"/><rect x="42" y="14" width="6" height="10" fill="#b8cbdd"/></g>
-            <rect x="44" y="56" width="58" height="38" fill="none" stroke="#2968b3" stroke-width="2"/>
-            <text x="108" y="79" class="al-tiny al-blue">示例框</text>
-            <line x1="16" y1="118" x2="172" y2="118" stroke="#c6d7e6" stroke-dasharray="3 3"/>
-            <rect x="16" y="126" width="156" height="88" fill="#f3f8fc" stroke="#dce7f2"/>
-            <text x="22" y="140" class="al-tiny">目标图</text>
-            <g transform="translate(34 158)"><rect x="0" y="4" width="38" height="22" rx="3" fill="#dce8f3"/><rect x="-5" y="11" width="5" height="9" fill="#b8cbdd"/><rect x="38" y="11" width="5" height="9" fill="#b8cbdd"/></g>
-            <g transform="translate(108 150)"><rect x="0" y="4" width="38" height="22" rx="3" fill="#dce8f3"/><rect x="-5" y="11" width="5" height="9" fill="#b8cbdd"/><rect x="38" y="11" width="5" height="9" fill="#b8cbdd"/></g>
-            <rect x="26" y="154" width="54" height="34" fill="none" stroke="#2968b3" stroke-width="1.6" stroke-dasharray="4 3"/>
-            <rect x="100" y="146" width="54" height="34" fill="none" stroke="#2968b3" stroke-width="1.6" stroke-dasharray="4 3"/>
-            <path d="M188 118 h22" stroke="#6690b8" stroke-width="1.5" marker-end="url(#al-arrow)"/>
-            <rect x="216" y="92" width="66" height="50" rx="3" fill="#f9fcff" stroke="#8cb4d8"/>
-            <text x="249" y="113" text-anchor="middle" class="al-strong">SAM 3</text>
-            <text x="249" y="129" text-anchor="middle" class="al-tiny">视觉提示</text>
-            <path d="M288 118 h18" stroke="#6690b8" stroke-width="1.5" marker-end="url(#al-arrow)"/>
-            <rect x="312" y="62" width="66" height="44" rx="2" fill="#fff" stroke="#cddde9"/>
-            <text x="345" y="53" text-anchor="middle" class="al-small">待复核</text>
-            <text x="345" y="80" text-anchor="middle" class="al-tiny al-blue">可信</text>
-            <text x="345" y="96" text-anchor="middle" class="al-tiny">待确认</text>
-            <rect x="312" y="130" width="66" height="44" rx="2" fill="#fff" stroke="#dce7f2"/>
-            <text x="345" y="148" text-anchor="middle" class="al-tiny">没找到</text>
-            <text x="345" y="164" text-anchor="middle" class="al-tiny">单独标记</text>
-            <defs><marker id="al-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6690b8"/></marker></defs>
-          </svg>
-        </div>
-        <div class="project-body dip-body">
-          <div class="project-topline"><span class="chip">工业视觉 · 自动标注与智能体</span><span class="project-year">2026 · 开发中</span></div>
-          <h3 id="autolabel-title">SAM 3 自动标注与智能体<br>先试跑复核，再工具编排迭代</h3>
-          <p>检测工作台中的自动标注与对话智能体模块。通过 SAM 3、视觉大模型与统一工具链完成试跑定阈值、批量预标和人工分流复核，并由内置智能体按技能手册编排长程标注与模型迭代。</p>
-          <div class="tech-list"><span>SAM 3</span><span>视觉提示</span><span>多模态大模型</span><span>Tool-Use 智能体</span><span>Skills / 记忆</span></div>
-          <ul class="dip-contributions">
-            <li><strong>跨图与分组</strong><span>支持文字提示、拼图跨图找相似，以及按模型外观聚类逐组设示例；SAM 3 收紧粗框，视觉大模型负责查错与判类。</span></li>
-            <li><strong>试跑与分流</strong><span>先在已标注图上量化找回与误报并给出可信阈值；自动结果只进待复核（可信 / 待确认），未找到目标的图单独标记。</span></li>
-            <li><strong>智能体编排</strong><span>内置支持 OpenAI / Anthropic 工具调用的对话助手与 JSON CLI，通过 read / write / confirm 三级风险审批驱动标注与主动学习迭代。</span></li>
-            <li><strong>技能与记忆</strong><span>SKILL.md 按需加载工作流手册，配套项目长期记忆、上下文压缩、步骤看板与轮次状态机，支持跨会话续跑，规则由服务层硬约束。</span></li>
-          </ul>
-          <div class="project-metrics"><div><strong>3 级审批</strong><span>read · write · confirm 风险隔离</span></div><div><strong>双入口</strong><span>内置对话助手 · JSON CLI</span></div></div>
-          <p class="project-note">开发中 · 智能体循环、审批与技能已通过模拟测试，真实大模型与产线数据验收待补充</p>
+          <div class="project-metrics"><div><strong>3 个版本</strong><span>一套代码 · 按功能开关组合</span></div><div><strong>3 级审批</strong><span>read · write · confirm 风险隔离</span></div></div>
         </div>
       </article>
       <p class="work-group-label" id="competitions">算法竞赛 · 团队项目</p>
@@ -236,15 +188,15 @@
       <div class="project-grid">
         <article class="small-project"><div class="small-project-icon road-icon" aria-hidden="true">⌁</div><p class="eyebrow">竞赛 · 2023</p><h3>道路病害目标检测</h3><p>全球校园算法精英大赛 · 国家二等奖</p><button class="certificate-link" type="button" data-certificate="./assets/certificates/road-disease-national-second.png" data-title="道路病害目标检测 · 国家二等奖">查看证书 <span aria-hidden="true">↗</span></button></article>
         <article class="small-project"><div class="small-project-icon few-icon" aria-hidden="true">✳</div><p class="eyebrow">竞赛 · 2023</p><h3>AIGC 驱动的小样本分类</h3><p>全球校园算法精英大赛 · 国家二等奖</p><button class="certificate-link" type="button" data-certificate="./assets/certificates/few-shot-national-second.png" data-title="AIGC 驱动的小样本分类 · 国家二等奖">查看证书 <span aria-hidden="true">↗</span></button></article>
-        <article class="small-project"><div class="small-project-icon power-icon" aria-hidden="true">⌘</div><p class="eyebrow">竞赛 · 2023</p><h3>电力大模型问答</h3><p>省级三等奖</p><button class="certificate-link" type="button" data-certificate="./assets/certificates/power-llm-provincial-third.png" data-title="电力大模型问答 · 省级三等奖">查看证书 <span aria-hidden="true">↗</span></button></article>
+        <article class="small-project"><div class="small-project-icon power-icon" aria-hidden="true">⌘</div><p class="eyebrow">竞赛 · 2023</p><h3>服务外包创新创业大赛</h3><p>全国赛 · 国家三等奖</p><button class="certificate-link" type="button" data-certificate="./assets/certificates/service-outsourcing-national-third.jpg" data-title="第十四届中国大学生服务外包创新创业大赛 · 全国三等奖">查看证书 <span aria-hidden="true">↗</span></button></article>
       </div>
       <p class="team-note"><span aria-hidden="true">ⓘ</span> 以上竞赛奖项为团队项目荣誉；此处仅列项目名称与获奖结果，不代表个人独立完成。</p>
     </section>
 
     <section class="section experience-section" id="experience" aria-labelledby="experience-title"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">EXPERIENCE</p><h2 id="experience-title">经历</h2></div><p class="section-intro">在工业现场与研究项目中，围绕视觉算法落地积累经验。</p></div>
       <div class="timeline">
-        <article class="timeline-item"><div class="timeline-date">2025.07 — 至今</div><div class="timeline-marker" aria-hidden="true"></div><div class="timeline-content"><p class="eyebrow">工作经历 · 苏州</p><h3>视觉算法工程师 <span>苏州真目人工智能科技有限公司</span></h3><p class="timeline-summary">参与电子制造场景的视觉检测与自动定位平台建设，工作覆盖目标检测、缺陷识别、算法部署和现场样本迭代。</p><ul><li>构建检测到本体框、局部 ROI 自动生成的处理链路，为后续分类、分割及参考图比对提供输入。</li><li>参与跨产线域适应实验及 PyTorch、ONNX Runtime、TensorRT 多后端部署。</li><li>参与数据采集、自动标注、人工复核与增量微调的迭代流程及插件式算法框架建设。</li></ul></div></article>
-        <article class="timeline-item"><div class="timeline-date">2025 · 4 个月</div><div class="timeline-marker" aria-hidden="true"></div><div class="timeline-content"><p class="eyebrow">实习经历 · 湖州</p><h3>计算机视觉实习生 <span>浙江大学湖州研究院 · 视觉定位方向</span></h3><p class="timeline-summary">参与基于 ROS1 的多无人机自主导航项目，完成相关系统部署、配置与运行验证。</p><ul><li>部署 ORB-SLAM3 与 EGO-Planner-v2，涉及视觉重定位、局部轨迹规划和多机避碰流程。</li><li>协助梳理图像 / IMU、位姿估计与轨迹规划的数据输入输出，并排查依赖、配置和运行问题。</li></ul></div></article>
+        <article class="timeline-item"><div class="timeline-date">2025.07 — 至今</div><div class="timeline-marker" aria-hidden="true"></div><div class="timeline-content"><p class="eyebrow">工作经历 · 苏州</p><h3>视觉算法工程师 <span>某工业 AI 视觉科技公司（苏州）</span></h3><p class="timeline-summary">参与电子制造场景的视觉检测与自动定位平台建设，工作覆盖目标检测、缺陷识别、算法部署和现场样本迭代。</p><ul><li>构建检测到本体框、局部 ROI 自动生成的处理链路，为后续分类、分割及参考图比对提供输入。</li><li>参与跨产线域适应实验及 PyTorch、ONNX Runtime、TensorRT 多后端部署。</li><li>参与数据采集、自动标注、人工复核与增量微调的迭代流程及插件式算法框架建设。</li></ul></div></article>
+        <article class="timeline-item"><div class="timeline-date">2025.03 — 2025.06</div><div class="timeline-marker" aria-hidden="true"></div><div class="timeline-content"><p class="eyebrow">实习经历 · 湖州</p><h3>计算机视觉实习生 <span>浙江大学湖州研究院 · 视觉定位方向</span></h3><p class="timeline-summary">参与基于 ROS1 的多无人机自主导航项目，完成相关系统部署、配置与运行验证。</p><ul><li>部署 ORB-SLAM3 与 EGO-Planner-v2，涉及视觉重定位、局部轨迹规划和多机避碰流程。</li><li>协助梳理图像 / IMU、位姿估计与轨迹规划的数据输入输出，并排查依赖、配置和运行问题。</li></ul></div></article>
       </div>
     </div></section>
 
@@ -261,7 +213,7 @@
               <g fill="var(--ink)" font-size="10"><text x="118" y="30">IC 0.94</text><text x="250" y="40">Pin 0.91</text><text x="295" y="64">Defect 0.87</text></g>
             </svg><small>检测框示意 / 非现场样本</small>
           </div>
-          <div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">PyTorch</span><span class="skill-tag">OpenCV</span><a class="skill-tag skill-tag-jump" href="#deimv2-trt" data-jump="#deimv2-trt">DEIMv2 <span aria-hidden="true">↗</span></a><a class="skill-tag skill-tag-jump" href="#ai-sorting" data-jump="#ai-sorting">DINOv2 <span aria-hidden="true">↗</span></a><a class="skill-tag skill-tag-jump" href="#autolabel" data-jump="#autolabel">SAM 3 <span aria-hidden="true">↗</span></a><a class="skill-tag skill-tag-jump" href="#dip" data-jump="#dip">DANN 域适应 <span aria-hidden="true">↗</span></a><span class="skill-tag">目标检测</span><a class="skill-tag skill-tag-jump" href="#dip" data-jump="#dip">缺陷检测 <span aria-hidden="true">↗</span></a><span class="skill-tag">分类 / 分割</span><a class="skill-tag skill-tag-jump" href="#competitions" data-jump="#competitions">多目标追踪 <span aria-hidden="true">↗</span></a><a class="skill-tag skill-tag-jump" href="#competitions" data-jump="#competitions">OCR <span aria-hidden="true">↗</span></a></div>
+          <div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">PyTorch</span><span class="skill-tag">OpenCV</span><a class="skill-tag skill-tag-jump" href="#deimv2-trt" data-jump="#deimv2-trt">DEIMv2 <span aria-hidden="true">↗</span></a><a class="skill-tag skill-tag-jump" href="#ai-sorting" data-jump="#ai-sorting">DINOv2 <span aria-hidden="true">↗</span></a><a class="skill-tag skill-tag-jump" href="#workbench" data-jump="#workbench">SAM 3 <span aria-hidden="true">↗</span></a><a class="skill-tag skill-tag-jump" href="#dip" data-jump="#dip">DANN 域适应 <span aria-hidden="true">↗</span></a><span class="skill-tag">目标检测</span><a class="skill-tag skill-tag-jump" href="#dip" data-jump="#dip">缺陷检测 <span aria-hidden="true">↗</span></a><span class="skill-tag">分类 / 分割</span><a class="skill-tag skill-tag-jump" href="#competitions" data-jump="#competitions">多目标追踪 <span aria-hidden="true">↗</span></a><a class="skill-tag skill-tag-jump" href="#competitions" data-jump="#competitions">OCR <span aria-hidden="true">↗</span></a></div>
         </article>
         <article class="skill-card">
           <span class="skill-index">02</span><h3>部署与评估</h3><p>项目使用 / 实践</p>
@@ -285,9 +237,9 @@
           <div class="skill-tags"><a class="skill-tag skill-tag-jump" href="#experience" data-jump="#experience">ROS1 <span aria-hidden="true">↗</span></a><a class="skill-tag skill-tag-jump" href="#experience" data-jump="#experience">ORB-SLAM3 <span aria-hidden="true">↗</span></a><a class="skill-tag skill-tag-jump" href="#experience" data-jump="#experience">EGO-Planner-v2 <span aria-hidden="true">↗</span></a><a class="skill-tag skill-tag-jump" href="#experience" data-jump="#experience">视觉重定位 <span aria-hidden="true">↗</span></a><a class="skill-tag skill-tag-jump" href="#experience" data-jump="#experience">轨迹规划 <span aria-hidden="true">↗</span></a></div>
         </article>
         <article class="skill-card skill-card-light">
-          <span class="skill-index">04</span><h3>开发基础</h3><p>常用工具与学习中</p>
+          <span class="skill-index">04</span><h3>开发基础</h3><p>常用工具与工程开发</p>
           <div class="bento-stage bento-keys" aria-hidden="true"><kbd>Git</kbd><kbd>C++</kbd><kbd>CMake</kbd><kbd>Linux</kbd><kbd>Agent</kbd></div>
-          <div class="skill-tags"><span class="skill-tag">Git</span><span class="skill-tag">C++ 基础</span><span class="skill-tag">CMake 基础</span><span class="skill-tag">Linux / Ubuntu</span><a class="skill-tag skill-tag-jump" href="#autolabel" data-jump="#autolabel">Agent 工具编排 <span aria-hidden="true">↗</span></a></div>
+          <div class="skill-tags"><span class="skill-tag">Git</span><span class="skill-tag">C++</span><span class="skill-tag">CMake</span><span class="skill-tag">Linux / Ubuntu</span><a class="skill-tag skill-tag-jump" href="#workbench" data-jump="#workbench">Agent 工具编排 <span aria-hidden="true">↗</span></a></div>
         </article>
       </div>
     </section>
@@ -302,21 +254,11 @@
           <div class="honor-row"><span class="honor-year">2024</span><button class="honor-name honor-cert" type="button" data-certificate="./assets/certificates/ikcest-2024-bigdata-second.jpg" data-title="2024 IKCEST 国际大数据竞赛二等奖 · 团队总决赛第 5 名（赛事报名队伍 3997 支）">IKCEST 国际大数据竞赛 <span class="cert-mark" aria-hidden="true">↗</span></button><strong>二等奖 · 团队第 5 名</strong></div>
           <div class="honor-row"><span class="honor-year">2024</span><span class="honor-name">全国大学生智能车竞赛</span><strong>国家二等奖</strong></div>
           <div class="honor-row"><span class="honor-year">2024</span><span class="honor-name">百度商业 AI 技术创新大赛</span><strong>省一等奖</strong></div>
-          <div class="honor-row"><span class="honor-year">2023</span><button class="honor-name honor-cert" type="button" data-certificate="./assets/certificates/service-outsourcing-national-third.jpg" data-title="第十四届中国大学生服务外包创新创业大赛 · 全国三等奖">服务外包创新创业大赛 · 全国赛 <span class="cert-mark" aria-hidden="true">↗</span></button><strong>国家三等奖</strong></div>
           <div class="honor-row"><span class="honor-year">2023</span><button class="honor-name honor-cert" type="button" data-certificate="./assets/certificates/road-disease-national-second.png" data-title="全球校园算法精英大赛 · 道路病害目标检测 · 全国总决赛二等奖">全球校园算法精英大赛 · 道路病害检测（全国赛）<span class="cert-mark" aria-hidden="true">↗</span></button><strong>国家二等奖</strong></div>
           <div class="honor-row"><span class="honor-year">2023</span><button class="honor-name honor-cert" type="button" data-certificate="./assets/certificates/few-shot-national-second.png" data-title="全球校园算法精英大赛 · AIGC 驱动的小样本分类 · 全国总决赛二等奖">全球校园算法精英大赛 · AIGC 驱动的小样本分类 <span class="cert-mark" aria-hidden="true">↗</span></button><strong>国家二等奖</strong></div>
-          <div class="honors-more" id="honors-more">
-            <div class="honor-row"><span class="honor-year">2023</span><button class="honor-name honor-cert" type="button" data-certificate="./assets/certificates/service-outsourcing-regional-second.jpg" data-title="第十四届中国大学生服务外包创新创业大赛 · 中部区域赛企业命题类二等奖">服务外包创新创业大赛 · 中部区域赛 <span class="cert-mark" aria-hidden="true">↗</span></button><strong>区域二等奖</strong></div>
-            <div class="honor-row"><span class="honor-year">2023</span><button class="honor-name honor-cert" type="button" data-certificate="./assets/certificates/road-disease-provincial-first.jpg" data-title="全球校园算法精英大赛 · 道路病害目标检测 · 省级选拔赛一等奖">全球校园算法精英大赛 · 道路病害检测（省赛）<span class="cert-mark" aria-hidden="true">↗</span></button><strong>省一等奖</strong></div>
-            <div class="honor-row"><span class="honor-year">2023</span><button class="honor-name honor-cert" type="button" data-certificate="./assets/certificates/power-llm-provincial-third.png" data-title="全球校园算法精英大赛 · 电力大模型问答 · 省级三等奖">电力大模型问答 <span class="cert-mark" aria-hidden="true">↗</span></button><strong>省三等奖</strong></div>
-            <div class="honor-row"><span class="honor-year">2023</span><button class="honor-name honor-cert" type="button" data-certificate="./assets/certificates/software-cup-east-second.jpg" data-title="第十二届中国软件杯大学生软件设计大赛 · 智能系统设计与开源创新专项赛（东部赛区）二等奖">中国软件杯 · 智能系统设计与开源创新专项赛（东部赛区）<span class="cert-mark" aria-hidden="true">↗</span></button><strong>二等奖</strong></div>
-            <div class="honor-row"><span class="honor-year">2023</span><button class="honor-name honor-cert" type="button" data-certificate="./assets/certificates/sloc-data-award.jpg" data-title="第八届上海图书馆开放数据竞赛 ·「拾珠合中记」优胜奖">上海图书馆开放数据竞赛 ·「拾珠合中记」<span class="cert-mark" aria-hidden="true">↗</span></button><strong>优胜奖</strong></div>
-            <div class="honor-row"><span class="honor-year">2023</span><button class="honor-name honor-cert" type="button" data-certificate="./assets/certificates/sloc-paper-award.jpg" data-title="第八届上海图书馆开放数据竞赛 · 优秀创意论文奖">上海图书馆开放数据竞赛 · 数字人文论文创意 <span class="cert-mark" aria-hidden="true">↗</span></button><strong>优秀创意论文奖</strong></div>
-            <div class="honor-row"><span class="honor-year">2023</span><button class="honor-name honor-cert" type="button" data-certificate="./assets/certificates/sloc-ocr-finish.jpg" data-title="第八届上海图书馆开放数据竞赛 · 古籍 OCR 识别 · 完赛证书">上海图书馆开放数据竞赛 · 古籍 OCR 识别 <span class="cert-mark" aria-hidden="true">↗</span></button><strong>完赛证书</strong></div>
-            <div class="honor-row"><span class="honor-year">2023</span><button class="honor-name honor-cert" type="button" data-certificate="./assets/certificates/henan-electronics-design-third.jpg" data-title="2023「数智中原」河南省大学生电子设计大赛 · 本科组三等奖">河南省大学生电子设计大赛 · 本科组 <span class="cert-mark" aria-hidden="true">↗</span></button><strong>三等奖</strong></div>
-          </div>
+          <div class="honor-row"><span class="honor-year">2023</span><button class="honor-name honor-cert" type="button" data-certificate="./assets/certificates/service-outsourcing-national-third.jpg" data-title="第十四届中国大学生服务外包创新创业大赛 · 全国三等奖">服务外包创新创业大赛 · 全国赛 <span class="cert-mark" aria-hidden="true">↗</span></button><strong>国家三等奖</strong></div>
+          <div class="honor-row"><span class="honor-year">2023</span><button class="honor-name honor-cert" type="button" data-certificate="./assets/certificates/henan-electronics-design-third.jpg" data-title="2023「数智中原」河南省大学生电子设计大赛 · 本科组三等奖">河南省大学生电子设计大赛 · 本科组 <span class="cert-mark" aria-hidden="true">↗</span></button><strong>三等奖</strong></div>
         </div>
-        <button class="honors-toggle" type="button" aria-expanded="false" aria-controls="honors-more" hidden><span class="honors-toggle-label">查看全部 14 项</span> <span class="honors-toggle-arrow" aria-hidden="true">↓</span></button>
       </div>
     </section>
 
@@ -325,8 +267,8 @@
       <div class="idcard"><div class="idcard-sheen" aria-hidden="true"></div><div class="idcard-content">
         <p class="eyebrow">CV ALGORITHM &amp; DEPLOYMENT</p><h3>王军念</h3>
         <p class="idcard-meta">苏州 · 258863.github.io</p>
-        <a class="idcard-email" href="mailto:3078388291@qq.com">3078388291@qq.com</a>
-        <div class="idcard-actions"><button class="copy-email" type="button" data-copy-email="3078388291@qq.com">复制邮箱</button><button class="copy-email" type="button" data-print-page>导出 PDF</button></div>
+        <a class="idcard-email" href="mailto:wangjunnian896@gmail.com">wangjunnian896@gmail.com</a>
+        <div class="idcard-actions"><button class="copy-email" type="button" data-copy-email="wangjunnian896@gmail.com">复制邮箱</button><button class="copy-email" type="button" data-print-page>导出 PDF</button></div>
       </div></div>
     </section>
   </main>
