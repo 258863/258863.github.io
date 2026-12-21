@@ -247,7 +247,6 @@ if (typeof cmdDialog.showModal === 'function') {
     ['工作与实习经历', '板块', '真目 苏州 浙大 ros1 orb-slam3 ego-planner 无人机 机器人 视觉重定位', '#experience'],
     ['能力与工具', '板块', 'skill python c++ cmake linux git tensorrt 部署', '#skills'],
     ['竞赛与荣誉', '板块', '证书 奖项 awards', '#honors'],
-    ['页面规格', '板块', '性能 源码 体积 specs', '#site-specs'],
     ['联系我', '板块', '邮箱 联系 contact', '#contact'],
     ['复制邮箱', '操作', 'email copy mail', () => copyAction('3078388291@qq.com', '邮箱')],
     ['复制主页链接', '操作', '网页 网址 url link', () => copyAction('https://258863.github.io/', '主页链接')],
@@ -467,9 +466,4 @@ card.addEventListener('pointermove', (event) => {
 });
 card.addEventListener('pointerleave', () => {
   for (const prop of ['--mx', '--my', '--rx', '--ry']) card.style.removeProperty(prop);
-});
-window.addEventListener('load', () => {
-  const navigation = performance.getEntriesByType('navigation')[0];
-  const time = navigation?.domContentLoadedEventEnd;
-  if (time > 0) document.getElementById('spec-load').textContent = `${Math.round(time)} ms`;
 });
