@@ -225,7 +225,7 @@ document.querySelectorAll('[data-jump]').forEach((link) => {
     jumpTo(link.dataset.jump);
   });
 });
-document.querySelector('[data-print-page]').addEventListener('click', () => window.print());
+document.querySelector('[data-print-page]')?.addEventListener('click', () => window.print());
 
 const cmdDialog = document.querySelector('.cmd-dialog');
 if (typeof cmdDialog.showModal === 'function') {
@@ -250,7 +250,6 @@ if (typeof cmdDialog.showModal === 'function') {
     ['复制邮箱', '操作', 'email copy mail', () => copyAction('wangjunnian896@gmail.com', '邮箱')],
     ['复制主页链接', '操作', '网页 网址 url link', () => copyAction('https://258863.github.io/', '主页链接')],
     ['切换浅色 / 深色模式', '操作', 'dark light theme 主题', toggleTheme],
-    ['打印 / 导出 PDF', '操作', 'print pdf 下载', () => window.print()],
   ];
   let results = [];
   let active = 0;
